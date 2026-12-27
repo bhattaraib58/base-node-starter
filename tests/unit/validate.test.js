@@ -37,3 +37,30 @@ it('reports invalid fields across all sections without exposing partial results'
   ]);
   expect(req).not.toHaveProperty('validated');
 });
+
+it('strips unknown nested fields only from the validated result when enabled', () => {
+  const schemas = {
+    body: Joi.object({
+      user: Joi.object({ active: Joi.boolean().required(), count: Joi.number().required() }).required()
+    }).required()
+  };
+  const req = { body: { user: { active: false, count: '0', extra: true } } };
+  const next = vi.fn();
+  validate(schemas, { stripUnknown: true })(req, {}, next);
+
+  expect(next).toHaveBeenCalledExactlyOnceWith();
+  expect(req.validated.body.user).toEqual({ active: false, count: 0 });
+  expect(req.body.user).toEqual({ active: false, count: '0', extra: true });
+});
+
+it('can stop at the first error without changing the default for other routes', () => {
+  const schemas = { query: Joi.object({ page: Joi.number().required(), limit: Joi.number().required() }) };
+  const first = vi.fn();
+  const all = vi.fn();
+  validate(schemas, { abortEarly: true })({ query: {} }, {}, first);
+  validate(schemas)({ query: {} }, {}, all);
+
+  expect(first).toHaveBeenCalledOnce();
+  expect(first.mock.calls[0][0].details).toHaveLength(1);
+  expect(all.mock.calls[0][0].details).toHaveLength(2);
+});
