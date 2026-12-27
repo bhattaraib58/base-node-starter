@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && '0' || '1' }}
+          fetch-depth: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '0' || '1' }}
 
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
@@ -37,9 +37,9 @@ jobs:
       - run: npm run lint
       - run: npm run test:coverage
 
-      - name: Detect version increase on master
+      - name: Detect version increase on main
         id: version
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && !github.event.created && !github.event.forced
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.created && !github.event.forced
         env:
           BEFORE: ${{ github.event.before }}
         run: |
@@ -60,7 +60,7 @@ jobs:
   release:
     name: Publish GitHub release
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.check.outputs.tag != ''
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check.outputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -75,7 +75,7 @@ jobs:
         shell: bash
         run: |
           pulls=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls")
-          if ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .merged_at and .base.ref == "master" and .merge_commit_sha == $sha)' <<< "$pulls" >/dev/null; then
+          if ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .merged_at and .base.ref == "main" and .merge_commit_sha == $sha)' <<< "$pulls" >/dev/null; then
             echo "No merged pull request for this commit."
             exit 0
           fi

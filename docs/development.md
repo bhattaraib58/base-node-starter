@@ -27,4 +27,4 @@ Use `req.log` in handlers or the [shared logger](../src/utils/logger.js) in serv
 
 Run `npm run lint` and `npm run test:coverage` before opening a PR.
 
-To release, run `npm version patch --no-git-tag-version` or substitute `minor` or `major`. Commit both package files. After a version bump merges into `master` and CI passes, [GitHub Actions](../.github/workflows/ci.yml) creates the tag and GitHub release. If your project uses `main`, update the workflow's `master` checks.
+To release, run `npm version patch --no-git-tag-version` or substitute `minor` or `major`. Commit both package files. After a version bump merges into `main` and CI passes, [GitHub Actions](../.github/workflows/ci.yml) creates the tag and GitHub release.
