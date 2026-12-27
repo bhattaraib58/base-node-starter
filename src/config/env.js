@@ -4,6 +4,7 @@ import Joi from 'joi';
 const schema = Joi.object({
   HOST: Joi.string().hostname().default('0.0.0.0'),
   PORT: Joi.number().port().default(8080),
+  SHUTDOWN_TIMEOUT_MS: Joi.number().integer().min(1).max(2147483647).default(10000),
   NODE_ENV: Joi.string().lowercase().valid('development', 'test', 'staging', 'production').default('development'),
   LOG_LEVEL: Joi.string()
     .lowercase()
@@ -14,9 +15,9 @@ const schema = Joi.object({
     .default('/')
 });
 
-const { HOST, APP_HOST, PORT, APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH } = process.env;
+const { HOST, APP_HOST, PORT, APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH, SHUTDOWN_TIMEOUT_MS } = process.env;
 const { value, error } = schema.validate(
-  { HOST: HOST ?? APP_HOST, PORT: PORT ?? APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH },
+  { HOST: HOST ?? APP_HOST, PORT: PORT ?? APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH, SHUTDOWN_TIMEOUT_MS },
   { abortEarly: false }
 );
 

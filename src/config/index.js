@@ -8,7 +8,8 @@ const config = {
     name,
     version,
     port: env.PORT,
-    host: env.HOST
+    host: env.HOST,
+    shutdownTimeoutMs: env.SHUTDOWN_TIMEOUT_MS
   },
   environment: {
     nodeENV: env.NODE_ENV,
