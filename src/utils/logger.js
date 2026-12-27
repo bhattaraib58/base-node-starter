@@ -1,30 +1,13 @@
-import winston, { format } from 'winston';
+import pino from 'pino';
 
 import config from '../config/index.js';
 
-/**
- * Create a new winston logger.
- */
-const logger = winston.createLogger({
-  transports: [
-    new winston.transports.Console({
-      format: config.environment.isProduction
-        ? format.combine(format.timestamp(), format.json())
-        : format.combine(format.colorize(), format.simple()),
-      level: config.log.level
-    })
-  ]
-});
+const pretty = config.environment.nodeENV === 'development' && process.stdout.isTTY;
 
-export const logStream = {
-  /**
-   * A writable stream for winston logger.
-   *
-   * @param {any} message
-   */
-  write(message) {
-    logger.info(message.toString());
-  }
-};
+const logger = pino({
+  level: config.log.level,
+  transport: pretty ? { target: 'pino-pretty' } : undefined,
+  redact: ['password', 'token', 'authorization', 'cookie', '*.password', '*.token', '*.authorization', '*.cookie']
+});
 
 export default logger;

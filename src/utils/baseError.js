@@ -32,7 +32,7 @@ function buildError(err) {
       try {
         code = HttpStatus.getStatusCode(err.code);
       } catch (httpCodeError) {
-        logger.error('Error Occurred when parsing http status code\n', httpCodeError);
+        logger.error({ err: httpCodeError }, 'Failed to parse HTTP status code');
       }
     }
 

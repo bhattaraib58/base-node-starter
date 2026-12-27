@@ -6,10 +6,12 @@ import responseTime from 'response-time';
 import config from './config/index.js';
 import routes from './routes/index.js';
 
+import requestLogger from './middlewares/requestLogger.js';
 import * as errorHandler from './middlewares/errorHandler.js';
 
 const app = express();
 
+app.use(requestLogger);
 app.use(cors());
 app.use(responseTime());
 app.use(bodyParser.json());

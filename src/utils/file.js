@@ -13,7 +13,7 @@ export function getJSONDataFromFile(filePath, encoding = 'utf8') {
 
     return data;
   } catch (err) {
-    logger.error(`Error Occurred wile reading ${filePath}\n`, err);
+    logger.error({ err, filePath }, 'Failed to read JSON file');
 
     throw err;
   }

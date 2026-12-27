@@ -38,8 +38,9 @@
     "express": "^5.2.1",
     "http-status-codes": "^2.3.0",
     "joi": "^18.3.2",
-    "response-time": "^2.3.4",
-    "winston": "^3.19.0"
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "response-time": "^2.3.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -49,6 +50,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "nodemon": "^3.1.14",
+    "pino-pretty": "^13.2.0",
     "prettier": "^3.8.2"
   },
   "engines": {

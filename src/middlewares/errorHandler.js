@@ -1,6 +1,5 @@
 import HttpStatus from 'http-status-codes';
 
-import logger from '../utils/logger.js';
 import buildError from '../utils/baseError.js';
 
 /**
@@ -13,8 +12,6 @@ import buildError from '../utils/baseError.js';
  * @param  {Function} _next
  */
 export function bodyParser(err, _req, res, _next) {
-  logger.error(err.message);
-
   res.status(err.status).json({
     error: {
       code: err.status,
@@ -48,10 +45,7 @@ export function methodNotAllowed(_req, res) {
  * @param  {Function} _next
  */
 export function genericErrorHandler(err, _req, res, _next) {
-  logger.error(err);
-  if (err.stack) {
-    logger.debug(err.stack);
-  }
+  res.err = err;
 
   const error = buildError(err);
 

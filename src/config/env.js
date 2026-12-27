@@ -7,7 +7,7 @@ const schema = Joi.object({
   NODE_ENV: Joi.string().lowercase().valid('development', 'test', 'staging', 'production').default('development'),
   LOG_LEVEL: Joi.string()
     .lowercase()
-    .valid('error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly')
+    .valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent')
     .default('info'),
   APP_BASE_PATH: Joi.string()
     .pattern(/^\/(?:[\w.-]+\/)*[\w.-]*$/)
