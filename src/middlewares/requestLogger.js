@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import pinoHttp from 'pino-http';
 
-import logger from '../utils/logger.js';
+import logger, { requestContext } from '../utils/logger.js';
 
-export default pinoHttp({
+const httpLogger = pinoHttp({
   logger,
   genReqId(_req, res) {
     const id = randomUUID();
@@ -25,3 +25,15 @@ export default pinoHttp({
     }
   }
 });
+
+/**
+ * Share the HTTP request ID with downstream asynchronous work.
+ *
+ * @param {Object} req
+ * @param {Object} res
+ * @param {Function} next
+ */
+export default function requestLogger(req, res, next) {
+  httpLogger(req, res);
+  requestContext.run({ requestId: req.id }, next);
+}
