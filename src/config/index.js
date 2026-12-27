@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import env from './env.js';
 import metadata from '../../package.json' with { type: 'json' };
 
 const { version, name } = metadata;
@@ -7,17 +7,17 @@ const config = {
   app: {
     name,
     version,
-    port: process.env.PORT || process.env.APP_PORT || 8080,
-    host: process.env.HOST || process.env.APP_HOST || '0.0.0.0'
+    port: env.PORT,
+    host: env.HOST
   },
   environment: {
-    nodeENV: process.env.NODE_ENV || 'development',
-    isProduction: process.env.NODE_ENV && process.env.NODE_ENV.toLowerCase() === 'production' ? true : false
+    nodeENV: env.NODE_ENV,
+    isProduction: env.NODE_ENV === 'production'
   },
   log: {
-    level: process.env.LOG_LEVEL || 'info'
+    level: env.LOG_LEVEL
   },
-  baseAPI: process.env.APP_BASE_PATH || '/'
+  baseAPI: env.APP_BASE_PATH
 };
 
 export default config;

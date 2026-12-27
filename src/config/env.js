@@ -1,0 +1,28 @@
+import 'dotenv/config';
+import Joi from 'joi';
+
+const schema = Joi.object({
+  HOST: Joi.string().hostname().default('0.0.0.0'),
+  PORT: Joi.number().port().default(8080),
+  NODE_ENV: Joi.string().lowercase().valid('development', 'test', 'staging', 'production').default('development'),
+  LOG_LEVEL: Joi.string()
+    .lowercase()
+    .valid('error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly')
+    .default('info'),
+  APP_BASE_PATH: Joi.string()
+    .pattern(/^\/(?:[\w.-]+\/)*[\w.-]*$/)
+    .default('/')
+});
+
+const { HOST, APP_HOST, PORT, APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH } = process.env;
+const { value, error } = schema.validate(
+  { HOST: HOST ?? APP_HOST, PORT: PORT ?? APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH },
+  { abortEarly: false }
+);
+
+if (error) {
+  const fields = error.details.map((detail) => detail.path.join('.'));
+  throw new Error(`Invalid environment settings: ${fields.join(', ')}`);
+}
+
+export default value;
