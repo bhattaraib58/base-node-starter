@@ -1,15 +1,8 @@
 {
   "name": "base-node-starter",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Node.js and Express starter with native ESM, ESLint and Prettier",
   "main": "src/index.js",
-  "author": "Biplap Bhattarai <bhattaraib58@gmail.com>",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/bhattaraib58/base-node-starter.git"
-  },
-  "keywords": [],
   "scripts": {
     "start": "node src/index.js",
     "start:dev": "nodemon --watch .env --watch src src/index.js",
