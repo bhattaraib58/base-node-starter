@@ -57,6 +57,7 @@
     "nodemon": "^3.1.14",
     "pino-pretty": "^13.2.0",
     "prettier": "^3.8.2",
+    "semver": "^7.8.6",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
   },

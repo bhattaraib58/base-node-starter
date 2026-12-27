@@ -93,3 +93,27 @@ Documentation defaults to enabled in development only. Set `DOCS_ENABLED`
 to `true` or `false` to override it. Both endpoints are public when enabled.
 The interactive page loads Scalar from jsDelivr. The JSON document works
 offline. Update `src/config/openapi.js` when changing the API.
+
+## Continuous integration
+
+GitHub Actions runs on pull requests, pushes to `main` or `master`, and
+manual dispatch. The workflow uses the Node.js version in `.nvmrc`.
+To reproduce its checks locally, run `npm ci`, `npm run lint`, then
+`npm run test:coverage`.
+
+## Dependency updates and releases
+
+Dependabot checks npm dependencies and GitHub Actions weekly. Vitest and
+its coverage provider are grouped in the same update.
+
+To release, run `npm version patch --no-git-tag-version` (or use `minor`
+or `major`) and include both package files in a pull request to `master`.
+After a successful CI run, a merged pull request that increases the
+`package.json` version creates a matching tag such as `v1.2.3` on the merge
+commit and a GitHub release with generated notes. Prerelease versions
+such as `1.2.3-rc.1` are marked as prereleases.
+
+Direct pushes, unchanged versions, downgrades and manual runs skip
+publication. Existing releases are skipped and conflicting tags fail the
+job. The release job uses the built-in GitHub token and needs permission
+to write repository contents. The workflow does not publish to npm.
