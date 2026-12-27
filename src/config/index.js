@@ -2,6 +2,7 @@ import env from './env.js';
 import metadata from '../../package.json' with { type: 'json' };
 
 const { version, name } = metadata;
+const allowAnyOrigin = env.CORS_ORIGINS.length === 0 && ['development', 'test'].includes(env.NODE_ENV);
 
 const config = {
   app: {
@@ -13,11 +14,13 @@ const config = {
   },
   environment: {
     nodeENV: env.NODE_ENV,
+    isDevelopment: env.NODE_ENV === 'development',
     isProduction: env.NODE_ENV === 'production'
   },
   log: {
     level: env.LOG_LEVEL
   },
+  cors: { origin: allowAnyOrigin ? '*' : env.CORS_ORIGINS },
   baseAPI: env.APP_BASE_PATH
 };
 

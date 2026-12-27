@@ -28,3 +28,21 @@ Both endpoints use `APP_BASE_PATH` and disable response caching.
   this handler receive 503. New connections are refused once the listener closes.
 
 The starter has no external dependencies to check for readiness.
+
+## Browser access
+
+Set `CORS_ORIGINS` to a comma-separated list of exact browser origins, such as
+`http://localhost:5173,https://app.example.com`. Use the origin as shown by
+`window.location.origin`, without a path or trailing slash. An explicit list
+applies in every environment.
+
+If `CORS_ORIGINS` is empty or unset, development and test allow all origins
+and staging and production allow no cross-origin reads. Set `NODE_ENV`
+explicitly when deploying because it defaults to `development`.
+
+Same-origin requests still work.
+Non-browser clients can still call the API, so protect private endpoints
+with authentication and authorization.
+
+Helmet sets security headers on all responses. Development disables HSTS
+and automatic HTTPS upgrades to support local HTTP servers.

@@ -5,7 +5,7 @@ import config from '../config/index.js';
 
 export const requestContext = new AsyncLocalStorage();
 
-const pretty = config.environment.nodeENV === 'development' && process.stdout.isTTY;
+const pretty = config.environment.isDevelopment && process.stdout.isTTY;
 
 const logger = pino({
   level: config.log.level,

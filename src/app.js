@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
 import bodyParser from 'body-parser';
 import responseTime from 'response-time';
 
@@ -13,7 +14,15 @@ const app = express();
 app.locals.shuttingDown = false;
 
 app.use(requestLogger);
-app.use(cors());
+app.use(
+  helmet({
+    strictTransportSecurity: !config.environment.isDevelopment,
+    contentSecurityPolicy: config.environment.isDevelopment
+      ? { directives: { 'upgrade-insecure-requests': null } }
+      : true
+  })
+);
+app.use(cors(config.cors));
 app.use(responseTime());
 app.use(bodyParser.json());
 
