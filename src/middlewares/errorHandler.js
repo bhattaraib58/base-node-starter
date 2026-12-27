@@ -1,53 +1,45 @@
-import HttpStatus from 'http-status-codes';
+import { STATUS_CODES } from 'node:http';
+import Joi from 'joi';
 
-import buildError from '../utils/baseError.js';
-
-/**
- * To handle errors from body parser for cases such as invalid JSON sent through
- * the body (https://github.com/expressjs/body-parser#errors).
- *
- * @param  {Object}   err
- * @param  {Object}   _req
- * @param  {Object}   res
- * @param  {Function} _next
- */
-export function bodyParser(err, _req, res, _next) {
-  res.status(err.status).json({
-    error: {
-      code: err.status,
-      message: HttpStatus.getStatusText(err.status)
-    }
-  });
-}
+import AppError from '../utils/baseError.js';
 
 /**
- * Method not allowed error middleware. This middleware should be placed at
- * the very bottom of the middleware stack.
+ * Handle unmatched paths after all routers.
  *
  * @param {Object} _req
- * @param {Object} res
+ * @param {Object} _res
+ * @param {Function} next
  */
-export function methodNotAllowed(_req, res) {
-  res.status(HttpStatus.METHOD_NOT_ALLOWED).json({
-    error: {
-      code: HttpStatus.METHOD_NOT_ALLOWED,
-      message: HttpStatus.getStatusText(HttpStatus.METHOD_NOT_ALLOWED)
-    }
-  });
+export function notFound(_req, _res, next) {
+  next(new AppError(404));
 }
 
 /**
- * Generic error response middleware for validation and internal server errors.
+ * Format errors without exposing internal messages or request bodies.
  *
- * @param  {Object}   err
- * @param  {Object}   _req
- * @param  {Object}   res
- * @param  {Function} _next
+ * @param {Error} err
+ * @param {Object} _req
+ * @param {Object} res
+ * @param {Function} next
+ * @returns {void}
  */
-export function genericErrorHandler(err, _req, res, _next) {
-  res.err = err;
+export function errorHandler(err, _req, res, next) {
+  if (res.headersSent) {
+    return next(err);
+  }
 
-  const error = buildError(err);
+  if (Joi.isError(err)) {
+    const details = err.details.map(({ path, message }) => ({ param: path.join('.'), message }));
+    res.status(400).json({ error: { code: 400, message: STATUS_CODES[400], details } });
+    return;
+  }
 
-  res.status(error.code).json({ error });
+  const status = err?.status;
+  const code = Number.isInteger(status) && status >= 400 && status <= 599 ? status : 500;
+  if (code >= 500) {
+    res.err = err;
+  }
+
+  const message = err instanceof AppError && code < 500 ? err.message : (STATUS_CODES[code] ?? 'Request failed');
+  res.status(code).json({ error: { code, message } });
 }

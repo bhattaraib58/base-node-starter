@@ -7,7 +7,7 @@ import config from './config/index.js';
 import routes from './routes/index.js';
 
 import requestLogger from './middlewares/requestLogger.js';
-import * as errorHandler from './middlewares/errorHandler.js';
+import { errorHandler, notFound } from './middlewares/errorHandler.js';
 
 const app = express();
 
@@ -15,12 +15,11 @@ app.use(requestLogger);
 app.use(cors());
 app.use(responseTime());
 app.use(bodyParser.json());
-app.use(errorHandler.bodyParser);
 
 // API Routes
 app.use(config.baseAPI, routes);
 
-app.use(errorHandler.genericErrorHandler);
-app.use(errorHandler.methodNotAllowed);
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
