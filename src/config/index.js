@@ -23,6 +23,7 @@ const config = {
   },
   cors: { origin: allowAnyOrigin ? '*' : env.CORS_ORIGINS },
   rateLimit: { limit: env.RATE_LIMIT_MAX, windowMs: env.RATE_LIMIT_WINDOW_MS },
+  docsEnabled: env.DOCS_ENABLED ?? env.NODE_ENV === 'development',
   baseAPI: env.APP_BASE_PATH
 };
 

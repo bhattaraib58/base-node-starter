@@ -81,3 +81,15 @@ including files the tests never import. Open `coverage/index.html` for
 line-by-line results or use `coverage/lcov.info` with CI tools.
 The command fails if overall coverage falls below 70% for statements,
 branches or lines, or 60% for functions. Regular `npm test` skips coverage.
+
+## API reference
+
+Run `npm run start:dev` and open [Scalar](http://localhost:8080/docs)
+or download the [OpenAPI document](http://localhost:8080/openapi.json).
+Both paths follow `APP_BASE_PATH`. For example, with `APP_BASE_PATH=/api/v1`,
+open `/api/v1/docs`.
+
+Documentation defaults to enabled in development only. Set `DOCS_ENABLED`
+to `true` or `false` to override it. Both endpoints are public when enabled.
+The interactive page loads Scalar from jsDelivr. The JSON document works
+offline. Update `src/config/openapi.js` when changing the API.

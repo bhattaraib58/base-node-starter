@@ -2,6 +2,7 @@ import { Router } from 'express';
 
 import config from '../config/index.js';
 import AppError from '../utils/baseError.js';
+import docsRoutes from './docs.routes.js';
 import testRoutes from './test.routes.js';
 
 const router = Router();
@@ -45,6 +46,10 @@ router.get('/ready', (req, res) => {
 
   res.json({ data: { status: 'ready' } });
 });
+
+if (config.docsEnabled) {
+  router.use(docsRoutes);
+}
 
 router.use('/test', testRoutes);
 

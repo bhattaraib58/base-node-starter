@@ -17,6 +17,7 @@ const schema = Joi.object({
       return origins;
     })
     .default([]),
+  DOCS_ENABLED: Joi.boolean(),
   HOST: Joi.string().hostname().default('0.0.0.0'),
   JSON_BODY_LIMIT_BYTES: Joi.number().integer().positive().default(102400),
   PORT: Joi.number().port().default(8080),
@@ -42,6 +43,7 @@ const {
   LOG_LEVEL,
   APP_BASE_PATH,
   SHUTDOWN_TIMEOUT_MS,
+  DOCS_ENABLED,
   CORS_ORIGINS,
   JSON_BODY_LIMIT_BYTES,
   RATE_LIMIT_MAX,
@@ -55,6 +57,7 @@ const { value, error } = schema.validate(
     LOG_LEVEL,
     APP_BASE_PATH,
     SHUTDOWN_TIMEOUT_MS,
+    DOCS_ENABLED,
     CORS_ORIGINS,
     JSON_BODY_LIMIT_BYTES,
     RATE_LIMIT_MAX,
