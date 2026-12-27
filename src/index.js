@@ -1,5 +1,5 @@
 import app from './app.js';
-import config from './config.js';
+import config from './config/index.js';
 import logger from './utils/logger.js';
 
 app.listen(config.app.port, config.app.host, () => {

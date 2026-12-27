@@ -3,8 +3,8 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import responseTime from 'response-time';
 
-import config from './config.js';
-import routes from './routes/routes.js';
+import config from './config/index.js';
+import routes from './routes/index.js';
 
 import * as errorHandler from './middlewares/errorHandler.js';
 

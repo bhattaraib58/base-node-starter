@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import metadata from '../package.json' with { type: 'json' };
+import metadata from '../../package.json' with { type: 'json' };
 
 const { version, name } = metadata;
 

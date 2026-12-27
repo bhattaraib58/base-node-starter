@@ -1,8 +1,8 @@
 import { Router } from 'express';
 
-import testRoutes from './test.js';
+import testRoutes from './test.routes.js';
 
-import config from '../config.js';
+import config from '../config/index.js';
 
 /**
  * Contains all API routes for the application.

@@ -1,6 +1,6 @@
 import winston, { format } from 'winston';
 
-import config from '../config.js';
+import config from '../config/index.js';
 
 /**
  * Create a new winston logger.
