@@ -15,6 +15,7 @@
     "start:dev": "nodemon --watch .env --watch src src/index.js",
     "test": "vitest run",
     "test:watch": "vitest --watch",
+    "test:coverage": "vitest run --coverage",
     "eslint": "eslint \"{src,api,public,tests}/**/*.{js,jsx}\" vitest.config.js",
     "eslint:fix": "eslint --fix \"{src,api,public,tests}/**/*.{js,jsx}\" vitest.config.js",
     "lint": "npm run prettier && npm run eslint",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.2.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^62.9.0",

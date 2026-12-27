@@ -75,3 +75,9 @@ Run `npm test` once or `npm run test:watch` during development. Vitest
 discovers `tests/**/*.test.js`. Supertest imports the Express app directly,
 so you don't need to start the server. Tests use the root API prefix and
 silent logging. Optional test settings can go in `.env.test`.
+
+Run `npm run test:coverage` to measure all JavaScript files under `src/`,
+including files the tests never import. Open `coverage/index.html` for
+line-by-line results or use `coverage/lcov.info` with CI tools.
+The command fails if overall coverage falls below 70% for statements,
+branches or lines, or 60% for functions. Regular `npm test` skips coverage.
