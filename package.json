@@ -18,8 +18,8 @@
     "eslint:fix": "eslint --fix \"{src,api,public}/**/*.{js,jsx}\"",
     "lint": "npm run prettier && npm run eslint",
     "lint:fix": "npm run prettier:fix && npm run eslint:fix",
-    "prettier": "prettier --list-different \"{src,api,public}/**/*.{js,jsx,html,css,md,yml,yml,json}\" --loglevel warn",
-    "prettier:fix": "prettier --write \"{src,api,public}/**/*.{js,jsx,html,css,md,yml,yml,json}\" --loglevel warn",
+    "prettier": "prettier --list-different \"{src,api,public}/**/*.{js,jsx,html,css,md,yml,yaml,json}\" --log-level warn",
+    "prettier:fix": "prettier --write \"{src,api,public}/**/*.{js,jsx,html,css,md,yml,yaml,json}\" --log-level warn",
     "bootstrap": "echo 'Removing node_modules...' && rm -rf node_modules && npm i",
     "prepare": "husky"
   },
@@ -28,7 +28,7 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{html,css,md,yml,yml,json}": [
+    "*.{html,css,md,yml,yaml,json}": [
       "prettier --write"
     ]
   },

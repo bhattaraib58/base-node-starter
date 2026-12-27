@@ -8,7 +8,6 @@ export default [
   },
 
   js.configs.recommended,
-  prettier,
 
   {
     files: ['**/*.js'],
@@ -46,12 +45,6 @@ export default [
       // Variables
       'no-use-before-define': ['error', { functions: false }],
 
-      // Stylistic
-      indent: ['error', 2],
-      quotes: ['error', 'single'],
-      semi: ['error', 'always'],
-      'comma-dangle': ['error', 'always-multiline'],
-
       // ES6+
       'arrow-spacing': ['error', { before: true, after: true }],
       'no-var': 'error',
@@ -79,5 +72,6 @@ export default [
       'jsdoc/require-param': 'warn',
       'jsdoc/require-returns': 'warn'
     }
-  }
+  },
+  prettier
 ];
