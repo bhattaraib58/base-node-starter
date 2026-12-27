@@ -1,14 +1,12 @@
 import logger from '../utils/logger.js';
 
 /**
- * Service To Fetch All.
+ * Fetch the sample collection.
  *
- * @returns {Array}
+ * @returns {Promise<Array>} Sample records.
  */
-export function fetchAll() {
+export async function fetchAll() {
   logger.debug('Fetching test data');
 
-  return new Promise((resolve) => {
-    resolve({ source: 'Test', data: [] });
-  });
+  return [];
 }

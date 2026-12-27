@@ -1,13 +1,13 @@
 import * as testService from '../services/test.service.js';
 
 /**
- * Controller to Fetch All.
+ * Return the sample collection with its source.
  *
- * @param {*} req
- * @param {*} res
+ * @param {Object} _req
+ * @param {Object} res
  */
-export async function fetchAll(req, res) {
+export async function fetchAll(_req, res) {
   const data = await testService.fetchAll();
 
-  res.json({ data });
+  res.json({ data, meta: { source: 'Test' } });
 }
