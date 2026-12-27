@@ -13,12 +13,14 @@
   "scripts": {
     "start": "node src/index.js",
     "start:dev": "nodemon --watch .env --watch src src/index.js",
-    "eslint": "eslint \"{src,api,public}/**/*.{js,jsx}\"",
-    "eslint:fix": "eslint --fix \"{src,api,public}/**/*.{js,jsx}\"",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
+    "eslint": "eslint \"{src,api,public,tests}/**/*.{js,jsx}\" vitest.config.js",
+    "eslint:fix": "eslint --fix \"{src,api,public,tests}/**/*.{js,jsx}\" vitest.config.js",
     "lint": "npm run prettier && npm run eslint",
     "lint:fix": "npm run prettier:fix && npm run eslint:fix",
-    "prettier": "prettier --list-different \"{src,api,public}/**/*.{js,jsx,html,css,md,yml,yaml,json}\" --log-level warn",
-    "prettier:fix": "prettier --write \"{src,api,public}/**/*.{js,jsx,html,css,md,yml,yaml,json}\" --log-level warn",
+    "prettier": "prettier --list-different \"{src,api,public,tests}/**/*.{js,jsx,html,css,md,yml,yaml,json}\" vitest.config.js --log-level warn",
+    "prettier:fix": "prettier --write \"{src,api,public,tests}/**/*.{js,jsx,html,css,md,yml,yaml,json}\" vitest.config.js --log-level warn",
     "bootstrap": "npm ci",
     "prepare": "husky"
   },
@@ -51,7 +53,9 @@
     "lint-staged": "^16.4.0",
     "nodemon": "^3.1.14",
     "pino-pretty": "^13.2.0",
-    "prettier": "^3.8.2"
+    "prettier": "^3.8.2",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"

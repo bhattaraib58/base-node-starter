@@ -68,3 +68,10 @@ HTTP logs omit query strings, headers and bodies. Pino also redacts the
 credential keys listed in `src/utils/logger.js` at the root and up to two
 levels below it. Keep secrets out of paths, messages, stack traces and
 arbitrary nested objects. Redaction matches structured fields by name.
+
+## Testing
+
+Run `npm test` once or `npm run test:watch` during development. Vitest
+discovers `tests/**/*.test.js`. Supertest imports the Express app directly,
+so you don't need to start the server. Tests use the root API prefix and
+silent logging. Optional test settings can go in `.env.test`.
