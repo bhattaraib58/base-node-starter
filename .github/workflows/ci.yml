@@ -22,11 +22,12 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
     env:
       HUSKY: '0'
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '0' || '1' }}
+          fetch-depth: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -37,11 +38,21 @@ jobs:
       - run: npm run lint
       - run: npm run test:coverage
 
-      - name: Detect version increase on main
+      - name: Detect release version on main
         id: version
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.created && !github.event.forced
+        if: |
+          github.ref == 'refs/heads/main' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (
+              github.event_name == 'push' &&
+              !github.event.created &&
+              !github.event.forced
+            )
+          )
         env:
           BEFORE: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           node --input-type=module <<'NODE'
           import { execFileSync } from 'node:child_process';
@@ -49,18 +60,37 @@ jobs:
           import semver from 'semver';
           import pkg from './package.json' with { type: 'json' };
 
-          const before = execFileSync('git', ['show', process.env.BEFORE + ':package.json']);
-          const previous = JSON.parse(before).version;
-          if (semver.gt(pkg.version, previous)) {
-            const tag = 'v' + pkg.version.trim().replace(/^v/, '');
+          if (!semver.valid(pkg.version)) {
+            throw new Error(`Invalid package version: ${pkg.version}`);
+          }
+
+          const tag = 'v' + pkg.version.trim().replace(/^v/, '');
+
+          if (process.env.EVENT_NAME === 'workflow_dispatch') {
             appendFileSync(process.env.GITHUB_OUTPUT, 'tag=' + tag + '\n');
+          } else {
+            const before = execFileSync('git', [
+              'show',
+              process.env.BEFORE + ':package.json'
+            ]);
+            const previous = JSON.parse(before).version;
+
+            if (semver.gt(pkg.version, previous)) {
+              appendFileSync(process.env.GITHUB_OUTPUT, 'tag=' + tag + '\n');
+            }
           }
           NODE
 
   release:
     name: Publish GitHub release
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check.outputs.tag != ''
+    if: |
+      github.ref == 'refs/heads/main' &&
+      (
+        github.event_name == 'push' ||
+        github.event_name == 'workflow_dispatch'
+      ) &&
+      needs.check.outputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -70,29 +100,41 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TAG: ${{ needs.check.outputs.tag }}
+
     steps:
-      - name: Release the merged commit
+      - name: Publish release
         shell: bash
         run: |
-          pulls=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls")
-          if ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .merged_at and .base.ref == "main" and .merge_commit_sha == $sha)' <<< "$pulls" >/dev/null; then
-            echo "No merged pull request for this commit."
-            exit 0
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            pulls=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls")
+
+            if ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .merged_at and .base.ref == "main" and .merge_commit_sha == $sha)' <<< "$pulls" >/dev/null; then
+              echo "No merged pull request for this commit."
+              exit 0
+            fi
           fi
 
-          refs=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG")
-          existing=$(jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref == $ref) | .object.sha' <<< "$refs")
-          if [[ -n "$existing" && "$existing" != "$GITHUB_SHA" ]]; then
-            echo "::error::Tag $TAG already exists on another object."
-            exit 1
-          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists."
             exit 0
           fi
 
+          refs=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG")
+          existing=$(jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref == $ref) | .object.sha' <<< "$refs")
+
+          if [[ -n "$existing" && "$existing" != "$GITHUB_SHA" ]]; then
+            echo "::error::Tag $TAG already exists on another object."
+            exit 1
+          fi
+
           flags=()
+
           if [[ "${TAG%%+*}" == *-* ]]; then
             flags+=(--prerelease)
           fi
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes "${flags[@]}"
+
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes \
+            "${flags[@]}"
