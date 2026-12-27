@@ -11,6 +11,7 @@ const logger = pino({
   level: config.log.level,
   mixin() {
     const context = requestContext.getStore();
+
     return context ? { requestId: context.requestId } : {};
   },
   transport: pretty ? { target: 'pino-pretty' } : undefined,

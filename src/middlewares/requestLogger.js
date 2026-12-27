@@ -8,12 +8,14 @@ const httpLogger = pinoHttp({
   genReqId(_req, res) {
     const id = randomUUID();
     res.setHeader('X-Request-Id', id);
+
     return id;
   },
   customLogLevel(_req, res, err) {
     if (err || res.err || res.statusCode >= 500) {
       return 'error';
     }
+
     return res.statusCode >= 400 ? 'warn' : 'info';
   },
   serializers: {

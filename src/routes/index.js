@@ -7,6 +7,7 @@ const router = Router();
 
 router.get('/', (_req, res) => {
   const { name, version } = config.app;
+
   res.json({ data: { name, version } });
 });
 

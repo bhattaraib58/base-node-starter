@@ -30,7 +30,9 @@ export function errorHandler(err, _req, res, next) {
 
   if (Joi.isError(err)) {
     const details = err.details.map(({ path, message }) => ({ param: path.join('.'), message }));
+
     res.status(400).json({ error: { code: 400, message: STATUS_CODES[400], details } });
+
     return;
   }
 
@@ -41,5 +43,6 @@ export function errorHandler(err, _req, res, next) {
   }
 
   const message = err instanceof AppError && code < 500 ? err.message : (STATUS_CODES[code] ?? 'Request failed');
+
   res.status(code).json({ error: { code, message } });
 }
