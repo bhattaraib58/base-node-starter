@@ -46,3 +46,15 @@ with authentication and authorization.
 
 Helmet sets security headers on all responses. Development disables HSTS
 and automatic HTTPS upgrades to support local HTTP servers.
+
+## Rate limiting
+
+API routes share a limit of 100 requests per client per minute. Set
+`RATE_LIMIT_MAX` and `RATE_LIMIT_WINDOW_MS` to adjust it. GET and HEAD
+requests to the health and readiness endpoints are exempt. Clients that
+exceed the limit receive HTTP 429 and a `Retry-After` header.
+
+The default store is local to each Node process and resets on restart.
+Use a shared store if multiple instances need one quota. Behind a reverse
+proxy, configure Express `trust proxy` for your deployment so the limiter
+can identify clients correctly.

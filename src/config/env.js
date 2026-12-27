@@ -19,6 +19,8 @@ const schema = Joi.object({
     .default([]),
   HOST: Joi.string().hostname().default('0.0.0.0'),
   PORT: Joi.number().port().default(8080),
+  RATE_LIMIT_MAX: Joi.number().integer().positive().default(100),
+  RATE_LIMIT_WINDOW_MS: Joi.number().integer().min(1).max(2147483647).default(60000),
   SHUTDOWN_TIMEOUT_MS: Joi.number().integer().min(1).max(2147483647).default(10000),
   NODE_ENV: Joi.string().lowercase().valid('development', 'test', 'staging', 'production').default('development'),
   LOG_LEVEL: Joi.string()
@@ -30,8 +32,19 @@ const schema = Joi.object({
     .default('/')
 });
 
-const { HOST, APP_HOST, PORT, APP_PORT, NODE_ENV, LOG_LEVEL, APP_BASE_PATH, SHUTDOWN_TIMEOUT_MS, CORS_ORIGINS } =
-  process.env;
+const {
+  HOST,
+  APP_HOST,
+  PORT,
+  APP_PORT,
+  NODE_ENV,
+  LOG_LEVEL,
+  APP_BASE_PATH,
+  SHUTDOWN_TIMEOUT_MS,
+  CORS_ORIGINS,
+  RATE_LIMIT_MAX,
+  RATE_LIMIT_WINDOW_MS
+} = process.env;
 const { value, error } = schema.validate(
   {
     HOST: HOST ?? APP_HOST,
@@ -40,7 +53,9 @@ const { value, error } = schema.validate(
     LOG_LEVEL,
     APP_BASE_PATH,
     SHUTDOWN_TIMEOUT_MS,
-    CORS_ORIGINS
+    CORS_ORIGINS,
+    RATE_LIMIT_MAX,
+    RATE_LIMIT_WINDOW_MS
   },
   { abortEarly: false }
 );

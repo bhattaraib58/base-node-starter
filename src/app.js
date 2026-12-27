@@ -1,10 +1,12 @@
 import cors from 'cors';
 import express from 'express';
+import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import bodyParser from 'body-parser';
 import responseTime from 'response-time';
 
 import config from './config/index.js';
+import AppError from './utils/baseError.js';
 import routes from './routes/index.js';
 
 import requestLogger from './middlewares/requestLogger.js';
@@ -24,6 +26,20 @@ app.use(
 );
 app.use(cors(config.cors));
 app.use(responseTime());
+app.use(
+  config.baseAPI,
+  rateLimit({
+    ...config.rateLimit,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    skip(req) {
+      return ['GET', 'HEAD'].includes(req.method) && /^\/(health|ready)\/?$/i.test(req.path);
+    },
+    handler(_req, _res, next) {
+      next(new AppError(429));
+    }
+  })
+);
 app.use(bodyParser.json());
 
 // API Routes

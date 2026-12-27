@@ -21,6 +21,7 @@ const config = {
     level: env.LOG_LEVEL
   },
   cors: { origin: allowAnyOrigin ? '*' : env.CORS_ORIGINS },
+  rateLimit: { limit: env.RATE_LIMIT_MAX, windowMs: env.RATE_LIMIT_WINDOW_MS },
   baseAPI: env.APP_BASE_PATH
 };
 
