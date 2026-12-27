@@ -1,24 +1,50 @@
 import cors from 'cors';
 import express from 'express';
-import bodyParser from 'body-parser';
+import { rateLimit } from 'express-rate-limit';
+import helmet from 'helmet';
 import responseTime from 'response-time';
 
-import config from './config';
-import routes from './routes/routes';
+import config from './config/index.js';
+import AppError from './utils/baseError.js';
+import routes from './routes/index.js';
 
-import * as errorHandler from './middlewares/errorHandler';
+import requestLogger from './middlewares/requestLogger.js';
+import { errorHandler, notFound } from './middlewares/errorHandler.js';
 
 const app = express();
+app.locals.shuttingDown = false;
 
-app.use(cors());
+app.use(requestLogger);
+app.use(
+  helmet({
+    strictTransportSecurity: !config.environment.isDevelopment,
+    contentSecurityPolicy: config.environment.isDevelopment
+      ? { directives: { 'upgrade-insecure-requests': null } }
+      : true
+  })
+);
+app.use(cors(config.cors));
 app.use(responseTime());
-app.use(bodyParser.json());
-app.use(errorHandler.bodyParser);
+app.use(
+  config.baseAPI,
+  rateLimit({
+    ...config.rateLimit,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    skip(req) {
+      return ['GET', 'HEAD'].includes(req.method) && /^\/(health|ready)\/?$/i.test(req.path);
+    },
+    handler(_req, _res, next) {
+      next(new AppError(429));
+    }
+  })
+);
+app.use(express.json({ limit: config.app.jsonBodyLimitBytes }));
 
 // API Routes
 app.use(config.baseAPI, routes);
 
-app.use(errorHandler.genericErrorHandler);
-app.use(errorHandler.methodNotAllowed);
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;

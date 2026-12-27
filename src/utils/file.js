@@ -1,5 +1,5 @@
 import fs from 'fs';
-import logger from './logger';
+import logger from './logger.js';
 /**
  * Get JSON Data From File.
  *
@@ -13,7 +13,7 @@ export function getJSONDataFromFile(filePath, encoding = 'utf8') {
 
     return data;
   } catch (err) {
-    logger.error(`Error Occurred wile reading ${filePath}\n`, err);
+    logger.error({ err, filePath }, 'Failed to read JSON file');
 
     throw err;
   }
