@@ -9,6 +9,7 @@ const config = {
     name,
     version,
     port: env.PORT,
+    jsonBodyLimitBytes: env.JSON_BODY_LIMIT_BYTES,
     host: env.HOST,
     shutdownTimeoutMs: env.SHUTDOWN_TIMEOUT_MS
   },

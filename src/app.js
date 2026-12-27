@@ -2,7 +2,6 @@ import cors from 'cors';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
-import bodyParser from 'body-parser';
 import responseTime from 'response-time';
 
 import config from './config/index.js';
@@ -40,7 +39,7 @@ app.use(
     }
   })
 );
-app.use(bodyParser.json());
+app.use(express.json({ limit: config.app.jsonBodyLimitBytes }));
 
 // API Routes
 app.use(config.baseAPI, routes);

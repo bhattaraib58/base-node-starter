@@ -58,3 +58,13 @@ The default store is local to each Node process and resets on restart.
 Use a shared store if multiple instances need one quota. Behind a reverse
 proxy, configure Express `trust proxy` for your deployment so the limiter
 can identify clients correctly.
+
+## JSON bodies and logs
+
+`JSON_BODY_LIMIT_BYTES` defaults to 102400 (100 KiB). Larger JSON bodies
+receive HTTP 413. Other content types need their own parsers and limits.
+
+HTTP logs omit query strings, headers and bodies. Pino also redacts the
+credential keys listed in `src/utils/logger.js` at the root and up to two
+levels below it. Keep secrets out of paths, messages, stack traces and
+arbitrary nested objects. Redaction matches structured fields by name.

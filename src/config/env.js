@@ -18,6 +18,7 @@ const schema = Joi.object({
     })
     .default([]),
   HOST: Joi.string().hostname().default('0.0.0.0'),
+  JSON_BODY_LIMIT_BYTES: Joi.number().integer().positive().default(102400),
   PORT: Joi.number().port().default(8080),
   RATE_LIMIT_MAX: Joi.number().integer().positive().default(100),
   RATE_LIMIT_WINDOW_MS: Joi.number().integer().min(1).max(2147483647).default(60000),
@@ -42,6 +43,7 @@ const {
   APP_BASE_PATH,
   SHUTDOWN_TIMEOUT_MS,
   CORS_ORIGINS,
+  JSON_BODY_LIMIT_BYTES,
   RATE_LIMIT_MAX,
   RATE_LIMIT_WINDOW_MS
 } = process.env;
@@ -54,6 +56,7 @@ const { value, error } = schema.validate(
     APP_BASE_PATH,
     SHUTDOWN_TIMEOUT_MS,
     CORS_ORIGINS,
+    JSON_BODY_LIMIT_BYTES,
     RATE_LIMIT_MAX,
     RATE_LIMIT_WINDOW_MS
   },
