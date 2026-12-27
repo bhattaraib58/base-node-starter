@@ -10,6 +10,7 @@ import requestLogger from './middlewares/requestLogger.js';
 import { errorHandler, notFound } from './middlewares/errorHandler.js';
 
 const app = express();
+app.locals.shuttingDown = false;
 
 app.use(requestLogger);
 app.use(cors());

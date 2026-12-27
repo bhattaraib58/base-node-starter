@@ -5,10 +5,9 @@ import app from './app.js';
 import config from './config/index.js';
 import logger from './utils/logger.js';
 
-let shuttingDown = false;
 const server = createServer((req, res) => {
   res.once('finish', () => {
-    if (shuttingDown) {
+    if (app.locals.shuttingDown) {
       // A connection active at server.close() may now be idle.
       setImmediate(() => server.closeIdleConnections());
     }
@@ -23,11 +22,11 @@ const server = createServer((req, res) => {
  * @param {string} signal Termination signal received by the process.
  */
 function shutdown(signal) {
-  if (shuttingDown) {
+  if (app.locals.shuttingDown) {
     return;
   }
 
-  shuttingDown = true;
+  app.locals.shuttingDown = true;
   logger.info({ signal }, 'Shutting down HTTP server');
 
   setTimeout(() => {
