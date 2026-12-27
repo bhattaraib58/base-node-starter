@@ -1,4 +1,4 @@
-import * as testService from '../service/test';
+import * as testService from '../service/test.js';
 
 /**
  * Controller to Fetch All.

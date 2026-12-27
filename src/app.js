@@ -3,10 +3,10 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import responseTime from 'response-time';
 
-import config from './config';
-import routes from './routes/routes';
+import config from './config.js';
+import routes from './routes/routes.js';
 
-import * as errorHandler from './middlewares/errorHandler';
+import * as errorHandler from './middlewares/errorHandler.js';
 
 const app = express();
 

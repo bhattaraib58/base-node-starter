@@ -1,7 +1,7 @@
 import HttpStatus from 'http-status-codes';
 
-import logger from '../utils/logger';
-import buildError from '../utils/baseError';
+import logger from '../utils/logger.js';
+import buildError from '../utils/baseError.js';
 
 /**
  * To handle errors from body parser for cases such as invalid JSON sent through

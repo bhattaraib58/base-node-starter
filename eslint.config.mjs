@@ -15,7 +15,7 @@ export default [
       jsdoc
     },
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 2025,
       sourceType: 'module',
       globals: {
         module: 'readonly',

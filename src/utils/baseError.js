@@ -1,5 +1,5 @@
 import HttpStatus from 'http-status-codes';
-import logger from './logger';
+import logger from './logger.js';
 
 /**
  * Build error response for validation errors.
