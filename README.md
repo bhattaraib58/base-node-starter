@@ -1,4 +1,4 @@
-# Base Node Starter
+# Node.js API Starter
 
 A JavaScript API starter for Node.js 24 and Express 5. Uses native ESM, Joi validation, Pino logging and OpenAPI 3.1. No build step required.
 
