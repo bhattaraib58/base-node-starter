@@ -1,5 +1,5 @@
 {
-  "name": "base-node-starter",
+  "name": "nodejs-api-starter",
   "version": "1.0.0",
   "description": "Node.js and Express starter with native ESM, ESLint and Prettier",
   "main": "src/index.js",
